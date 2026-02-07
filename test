@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Member Data Access</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    /* Modal styles */
+    #modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    #popup {
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+      max-width: 500px;
+      text-align: center;
+    }
+    button { margin: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+
+    /* Table styles */
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    td, th { border: 1px solid #ccc; padding: 5px; text-align: center; }
+    .blackout { background-color: black; color: black; }
+  </style>
+</head>
+<body>
+
+  <!-- Modal / Disclaimer -->
+  <div id="modal">
+    <div id="popup">
+      <h2>Use and Disclosure Restrictions</h2>
+      <p>Any person who accesses this document agrees that the personal information contained herein shall not be disclosed...</p>
+      <button onclick="accept()">Yes</button>
+      <button onclick="decline()">No</button>
+    </div>
+  </div>
+
+  <!-- Table container -->
+  <div id="data"></div>
+
+  <script>
+    // Example data (replace this with your actual data)
+    const tableData = [
+      ["Member 1", "Data 1", "Data 2", "Data 3", "Data 4", "Data 5"],
+      ["Member 2", "Data 1", "Data 2", "Data 3", "Data 4", "Data 5"],
+      ["Member 3", "Data 1", "Data 2", "Data 3", "Data 4", "Data 5"],
+    ];
+
+    const container = document.getElementById("data");
+
+    // Step 1: render table with blackout
+    function renderBlackoutTable(data) {
+      let html = "<table>";
+      data.forEach(row => {
+        html += "<tr>";
+        row.forEach(cell => {
+          html += `<td class="blackout">${cell}</td>`; // initially blacked out
+        });
+        html += "</tr>";
+      });
+      html += "</table>";
+      container.innerHTML = html;
+    }
+
+    // Step 2: user accepts → reveal table
+    function accept() {
+      document.getElementById("modal").style.display = "none";
+      // Remove blackout
+      const cells = container.querySelectorAll("td");
+      cells.forEach(cell => {
+        cell.style.backgroundColor = "";
+        cell.style.color = "";
+      });
+    }
+
+    function decline() {
+      alert("Access denied. Data remains hidden.");
+    }
+
+    // Initial render with blackout
+    renderBlackoutTable(tableData);
+  </script>
+
+</body>
+</html>
